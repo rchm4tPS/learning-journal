@@ -1,19 +1,8 @@
-import { journalEntries } from "../data/journal-entries.js"
-
-function temp(journal) {
-    const {
-        uuid, entry_date, entry_title, entry_subtitle,
-        entry_img_path, paragraphs
-    } = journal
+function renderSectionWith(aboutData) {
+    const { paragraphs } = aboutData
 
     return (
         `
-        <section class="head-of-journal-detail">
-            <p class="detail-entry-date">${entry_date}</p>
-            <h1 class="detail-entry-title">${entry_title}</h1>
-            <div class="detail-entry-description">${entry_subtitle}</div>
-        </section>
-        <img src="${entry_img_path}" alt="" class="detail-entry-img" loading="lazy">
         <article class="detail-main-article">
         ${paragraphs.map(para => {
           return (
@@ -28,6 +17,26 @@ function temp(journal) {
     )
 }
 
-export function renderAbout(element) {
-    element.innerHTML = temp(journalEntries[0])
+export function renderAbout(element, aboutData) {
+    element.innerHTML = renderSectionWith(aboutData)
+
+    const aboutHeadHTML = `
+        <div class="about-head-container">
+            <img src="${aboutData.entry_img_path}" alt="" class="detail-about-img" loading="lazy">
+            <section class="head-of-about-detail">
+                <h1 class="detail-about-title">
+                    Hi there! My name is <span class="underlined">${aboutData.name}</span> and welcome to my learning journal.
+                </h1>
+                <div class="detail-about-description">
+                    After several months of learning in the ${aboutData.learning_path}, I've made the big jump over to the Bootcamp to get expert code reviews of my Solo Projects projects .
+                </div>
+            </section>
+        </div>
+    `
+
+    const mainContainerAboutEl = document.querySelector(".main-container-about")
+
+    if (mainContainerAboutEl) {
+        mainContainerAboutEl.insertAdjacentHTML("afterbegin", aboutHeadHTML)
+    }
 }

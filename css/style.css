@@ -12,6 +12,10 @@ body {
     background-color: #f8f8f8;
 }
 
+div.container {
+    transition: opacity 0.4s ease-in-out;
+}
+
 nav {
     background-color: #FFFFFF;
     display: flex;
@@ -19,6 +23,7 @@ nav {
     justify-content: space-between;
     height: 60px;
     padding: 18px 1.5em;
+    z-index: 999;
 }
 
 nav a,
@@ -102,6 +107,7 @@ pre {
         ". . ."
         ". . .";
     gap: 1em 1.5em;
+    text-shadow: 1px 2px 0px black;
 }
 
 .featuring-entry * {
@@ -146,7 +152,8 @@ main.home a {
     border-radius: 8px;   
 }
 
-main.about {
+main.about,
+main.blog {
     padding: 0em 1.5em 0;
     display: grid;
     gap: 3.25em;
@@ -158,10 +165,13 @@ main.about {
     width: 100%;
     display: grid;
     gap: 9px;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
 }
 
 .journal-entry * {
     margin: 0;
+    opacity: 40%;
 }
 
 .journal-entry-img,
@@ -171,6 +181,21 @@ main.about {
     max-height: 350px;
     object-fit: cover;
     border-radius: 4px;
+}
+
+.about-head-container {
+    display: grid;
+    gap: 1.75em;
+    padding: 1.625em 1.5em 0;
+}
+
+.detail-about-img {
+    width: 12em;
+    height: 12em;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px brown double;
+    object-position: 60% 50%; 
 }
 
 .journal-entry-img {
@@ -214,6 +239,7 @@ main.about {
     padding: 16px 16px 51px 16px;
 }
 
+.head-of-about-detail,
 .head-of-journal-detail {
     gap: 1em;
     display: grid;
@@ -223,13 +249,15 @@ main.about {
     cursor: pointer;
 }
 
-.main-about {
+.main-about,
+.main-blog {
     display: grid;
     gap: 2.25em;
 }
 
 .detail-entry-date,
 .detail-entry-title,
+.detail-about-title,
 .detail-entry-description {
     margin: 0;
 }
@@ -237,6 +265,12 @@ main.about {
 .detail-entry-date {
     font-size: 12px;
     text-transform: uppercase;
+}
+
+.detail-about-title {
+    font-size: 35px;
+    letter-spacing: -1.15;
+    line-height: 125%;
 }
 
 .detail-entry-title {
@@ -315,6 +349,20 @@ footer div {
     color: rgba(215, 215, 215, 1);
 }
 
+/* UTILITY CLASSES */
+
+.underlined {
+    text-decoration: underline;
+    text-decoration-thickness: 2;
+    text-underline-offset: 4px;
+}
+
+.content-hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out; /* Optional: for a smooth fade-in effect */
+}
+
 @media screen and (min-width: 576px) {
     nav {
         height: 83px;
@@ -344,7 +392,12 @@ footer div {
         padding: 3em 2em;
     }
 
-    main.about {
+    .about-head-container {
+        padding: 1.625em 2em 0;
+    }
+
+    main.about,
+    main.blog {
         padding: 0 2em;
     }
 
@@ -389,6 +442,22 @@ footer div {
         font-size: 16px; 
     }
 
+    .about-head-container {
+        grid-template-columns: auto 1fr;
+        gap: 2em;
+        align-items: center;
+        padding: 4em 3em 0;
+    }
+
+    .detail-about-img {
+        width: 13em;
+        height: 13em;
+    }
+
+    .main-about {
+        gap: 3em;
+    }
+
     main.home,
     .recent-posts-container {
         grid-template-columns: repeat(2, 1fr);
@@ -408,10 +477,6 @@ footer div {
         gap: 2em 1.75em;
     }
 
-    /* .recent-posts-container a {
-        
-    } */
-
     .span.two-grid-col {
         grid-column: 1 / -1;
     }
@@ -425,7 +490,8 @@ footer div {
         font-size: 24px;
     }
 
-    main.about {
+    main.about,
+    main.blog {
         padding: 0 3em;
         max-width: 956px;
         margin: 3em auto 3.5em;
@@ -435,6 +501,7 @@ footer div {
         font-size: 16px;
     }
 
+    .detail-about-title,
     .detail-entry-title {
         font-size: 36px;
     }
@@ -474,9 +541,21 @@ footer div {
     }
 
     .featuring-entry {
-        height: 480px;
-        gap: 1em 4em;
-        background-position-y: 70%;
+        grid-template-areas: 
+        "."
+        "ft-date"
+        "ft-titl"
+        "ft-desc"
+        "."
+        "."
+        "."
+        ".";
+        height: 510px;
+        max-width: 1860px;
+        margin: 0 auto;
+        padding: 0 4em;
+        gap: 1em auto;
+        background-position-y: 78%;
     }
 
     .featuring-entry-date,
@@ -486,7 +565,6 @@ footer div {
 
     main.home {
         grid-template-columns: repeat(3, 1fr);
-        /* padding: 1em 4em; */
         padding: 3.5em 4em 2em;
     }
 
@@ -499,9 +577,19 @@ footer div {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    main.about {
+    main.about,
+    main.blog {
         padding: 0 4em;
         margin: 4.5em auto 3.5em;
+    }
+
+    .main-about {
+        gap: 4em;
+    }
+
+    .about-head-container {
+        padding: 5.625em 4em 0;
+        margin-bottom: -8px;
     }
 
     .detail-entry-img {
@@ -529,6 +617,11 @@ footer div {
 @media screen and (min-width: 1440px) {
     main.home {
         max-width: 1800px; 
+        margin: 0 auto;   
+    }
+    
+    .about-head-container {
+        max-width: 1440px;
         margin: 0 auto;   
     }
 
